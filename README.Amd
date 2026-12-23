@@ -1,0 +1,166 @@
+# Week 3 – Supervised Machine Learning: Regression and Classification
+
+## Project Overview
+
+This project implements supervised machine learning techniques for regression and classification. Different algorithms are trained and evaluated to compare their performance and identify suitable models.
+
+## Objectives
+
+- Understand regression and classification.
+- Implement multiple supervised learning algorithms.
+- Compare models using appropriate evaluation metrics.
+- Perform training, validation and testing.
+- Identify model limitations through boundary and failure-case testing.
+
+## Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Scikit-learn
+
+## Part A – Regression
+
+### Problem Statement
+Predict delivery time based on delivery distance using a synthetic dataset.
+
+### Algorithms Implemented
+1. Dummy Regressor
+2. Linear Regression
+3. Polynomial Regression
+
+### Methodology
+1. Generated a synthetic delivery dataset.
+2. Divided the data into training, validation and testing sets.
+3. Trained three regression models.
+4. Compared their validation performance.
+5. Selected the model with the lowest validation MAE.
+6. Evaluated the selected model on held-out test data.
+
+### Outputs
+- Regression dataset
+- Model comparison results
+- Actual and predicted delivery times
+- Regression visualization
+
+Detailed metrics are available in `regression_model_comparison.csv` and `regression_predictions.csv`.
+
+## Part B – Classification
+
+### Problem Statement
+Classify Wine samples into their respective categories using the built-in Scikit-learn Wine dataset.
+
+### Algorithms Implemented
+1. Logistic Regression
+2. K-Nearest Neighbors (KNN)
+3. Support Vector Machine (SVM)
+
+### Methodology
+1. Loaded and explored the Wine dataset.
+2. Divided the data into development and held-out test sets.
+3. Applied feature scaling using Scikit-learn pipelines.
+4. Compared models using stratified five-fold cross-validation.
+5. Selected the best model based on mean validation accuracy.
+6. Evaluated the selected model using the held-out test data.
+
+### Classification Results
+
+| Model | Mean Validation Accuracy |
+|---|---:|
+| SVM | 98.62% |
+| Logistic Regression | 97.91% |
+| KNN | 95.07% |
+
+SVM was selected as the best model.
+
+**Final Test Metrics:**
+- Accuracy: 97.22%
+- Macro Precision: 97.78%
+- Macro Recall: 96.67%
+- Macro F1-score: 97.10%
+
+The model correctly classified 35 out of 36 test samples.
+
+## Testing and Validation
+
+A separate testing program was implemented to examine normal inputs, boundary conditions and invalid inputs.
+
+### Testing Summary
+
+| Result | Count |
+|---|---:|
+| Passed | 9 |
+| Limitations identified | 1 |
+| Failed | 0 |
+
+### Key Observations
+
+- The regression model provides consistent predictions for identical inputs.
+- Negative delivery distances are not rejected by the current regression model.
+- The classification model rejects empty input.
+- Classification predictions belong to the available classes.
+- Synthetic out-of-distribution inputs should not be treated as realistic predictions.
+
+## Project Structure
+
+```text
+Supervised_ML/
+│
+├── regression.py
+├── classification.py
+├── test_models.py
+├── regression_plan.md
+├── README.md
+│
+├── regression_data.csv
+├── regression_model_comparison.csv
+├── regression_predictions.csv
+├── regression_plot.png
+│
+├── classification_cv_comparison.csv
+├── classification_predictions.csv
+├── classification_report.csv
+├── classification_confusion_matrix.csv
+├── classification_confusion_matrix.png
+│
+└── test_report.csv
+```
+
+## Installation
+
+Install the required dependencies:
+
+```bash
+pip install numpy pandas matplotlib scikit-learn
+```
+
+## Execution
+
+Run the regression program:
+
+```bash
+python regression.py
+```
+
+Run the classification program:
+
+```bash
+python classification.py
+```
+
+Run the testing program:
+
+```bash
+python test_models.py
+```
+
+## Conclusion
+
+This project demonstrates the practical implementation and comparison of supervised machine learning algorithms. Regression models were used to estimate delivery time, while classification models were used to categorize Wine samples.
+
+Among the classification algorithms, SVM achieved the highest mean cross-validation accuracy of 98.62% and a test accuracy of 97.22%. Testing also helped identify limitations related to invalid regression inputs.
+
+## Data Provenance
+
+The regression dataset is synthetically generated using Python and NumPy. The classification dataset is the built-in Wine dataset provided by Scikit-learn.

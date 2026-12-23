@@ -1,0 +1,11 @@
+Test_ID,Input,Expected_Behavior,Actual_Behavior,Result
+REG-01,5 normal test samples,One prediction per input,5 predictions generated,PASS
+REG-02,Normal test inputs,All predictions should be finite,All predictions finite: True,PASS
+REG-03,Distance = 0 KM,Model should return one finite numerical prediction,Predicted delivery time: 19.39,PASS
+REG-04,Distance = -1 KM,Record whether the model rejects or accepts an invalid distance,Model returned 17.55 minutes; no domain validation,LIMITATION
+REG-05,Two identical 5 KM inputs,Identical inputs should give identical predictions,"Predictions: [32.38661047848248, 32.38661047848248]",PASS
+CLS-01,36 Wine test samples,One class prediction per sample,36 predictions generated,PASS
+CLS-02,Wine classification test samples,Predictions must belong to the three known classes,"Predicted classes: [np.int64(0), np.int64(1), np.int64(2)]",PASS
+CLS-03,One Wine sample,Model should return exactly one class,Prediction: [0],PASS
+CLS-04,Empty input with zero samples,Model should reject empty input,"Model rejected empty input: Found array with 0 sample(s) (shape=(0, 13)) while a minimum of 1 is required by StandardScaler.",PASS
+CLS-05,One synthetic all-zero feature vector,Model should return a known class or report an error,Predicted class: 1,PASS
